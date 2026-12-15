@@ -37,17 +37,20 @@ dependencies = [
     "jinja2>=3.1.4",
     "python-dotenv>=1.1.0",
     "traceloop-sdk>=0.40.3",
-    "opentelemetry-exporter-otlp-proto-http>=1.24.0",
-    "opentelemetry-instrumentation-fastapi>=0.53b1",
-    "opentelemetry-instrumentation-sqlalchemy>=0.53b1",
-    "opentelemetry-instrumentation-httpx>=0.53b1",
-    "opentelemetry-instrumentation-logging>=0.53b1",
-    "opentelemetry-sdk>=1.24.0",
+    # Upper bounds mirror logfire-sdk (via pydantic-ai[logfire]): it caps opentelemetry-*
+    # <1.46 and instrumentation/exporter <0.67b0, so 1.46.1 cannot resolve. Without the
+    # bounds Dependabot proposes the unresolvable upgrade and the job errors (measured 2026-12-15).
+    "opentelemetry-exporter-otlp-proto-http>=1.24.0,<1.46",
+    "opentelemetry-instrumentation-fastapi>=0.53b1,<0.67b0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.53b1,<0.67b0",
+    "opentelemetry-instrumentation-httpx>=0.53b1,<0.67b0",
+    "opentelemetry-instrumentation-logging>=0.53b1,<0.67b0",
+    "opentelemetry-sdk>=1.24.0,<1.46",
     # Bridges the OTel instruments this service already increments onto a
     # prometheus_client REGISTRY, so the DEDICATED /metrics listener can serve
     # them. Pulls prometheus-client transitively.
-    "opentelemetry-exporter-prometheus>=0.50b0",
-    "opentelemetry-api>=1.24.0",
+    "opentelemetry-exporter-prometheus>=0.50b0,<0.67b0",
+    "opentelemetry-api>=1.24.0,<1.46",
     "structlog>=24.4.0",
     "mcp>=2.3.0",
     "cohere>=5.18.0",
